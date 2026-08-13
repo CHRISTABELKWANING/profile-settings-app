@@ -1,11 +1,17 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
 import './App.css'
+import SettingsForm from './components/SettingsForm'
 
 function App() {
   const [count, setCount] = useState(0)
+  const [showSettings, setShowSettings] = useState(false)
+
+  useEffect(() => {
+    document.title = 'Profile settings app'
+  }, [])
 
   return (
     <>
@@ -28,6 +34,17 @@ function App() {
         >
           Count is {count}
         </button>
+        <div>
+          <button
+            type="button"
+            onClick={() => setShowSettings((s) => !s)}
+            style={{ marginTop: 8 }}
+          >
+            {showSettings ? 'Close Settings' : 'Open Settings'}
+          </button>
+          {showSettings && <SettingsForm onClose={() => setShowSettings(false)} />}
+        </div>
+        
       </section>
 
       <div className="ticks"></div>

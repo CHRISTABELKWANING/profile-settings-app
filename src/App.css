@@ -182,3 +182,9 @@
     border-right-color: var(--border);
   }
 }
+
+/* Settings form quick styles when placed inside App */
+.settings-form {
+  margin-top: 12px;
+}
+
